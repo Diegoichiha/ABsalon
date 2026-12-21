@@ -79,7 +79,7 @@ def head(title, desc, cur, always=False):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h == cur else "", n) for h, n in NAVS)
     mob = "".join('<a href="%s">%s</a>' % (h, n) for h, n in NAVS)
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    '<title>%s</title><meta name="description" content="%s"><link rel="stylesheet" href="assets/styles.css?v=9"></head><body>'
+    '<title>%s</title><meta name="description" content="%s"><link rel="stylesheet" href="assets/styles.css?v=11"></head><body>'
     '<header class="hd%s"><a class="logo" href="index.html"><b>AB</b><span>AB SALON EQUIPMENT<small>SINCE 1982 · CLEARWATER, FL</small></span></a>'
     '<nav class="nav">%s</nav><div class="hr"><a class="ph" href="%s">%s<span>%s</span></a>'
     '<a class="ib" href="shop.html" aria-label="Search">%s</a><button class="ib open-q" aria-label="Quote list">%s<i class="qc" style="display:none">0</i></button>'
@@ -97,7 +97,7 @@ def foot():
     '<div class="lg">AB Salon Equipment</div><div class="cp"><span>© 2026 AB Salon Equipment. All rights reserved.</span><span>Redesign concept · prices on request (MAP)</span></div></footer>'
     '<div class="ov"></div><aside class="dr"><header><h3>Your quote list</h3><button class="close-q">Close ✕</button></header><ul></ul>'
     '<footer><a class="btn dk mail" href="contact.html">Send my quote request</a><a class="btn ol" href="%s">Call %s</a></footer></aside>'
-    '<script src="assets/main.js?v=7"></script></body></html>' % (ADDR, HOURS, "&nbsp;", TEL1, PHONE1, TEL2, PHONE2, cats, TEL1, PHONE1))
+    '<script src="assets/main.js?v=11"></script></body></html>' % (ADDR, HOURS, "&nbsp;", TEL1, PHONE1, TEL2, PHONE2, cats, TEL1, PHONE1))
 
 def card(p, big=False):
     n = html.escape(p["name"])
@@ -334,12 +334,12 @@ def design():
           fgrid([("ruler","Salon layouts & floor space planning","We provide layout and space planning services for our clients at an inexpensive rate."),
                  ("cabinet","Custom cabinetry","Very popular with clients who use our layout and space planning service."),
                  ("mirror","Custom styling stations","Stations built to your space, finishes and workflow.")]) + '</section>')
-    steps = "".join('<div class="stp rv"><span class="n">0%d</span><span class="ic big">%s</span><h3>%s</h3><p>%s</p></div>' % (k + 1, ICO[i], t, d) for k, (i, t, d) in enumerate([
+    steps = "".join('<div class="tstep" style="--i:%d"><div class="nd"><span class="ic big">%s</span><em>0%d</em></div><div class="tc"><h3>%s</h3><p>%s</p></div></div>' % (k, ICO[i], k + 1, t, d) for k, (i, t, d) in enumerate([
         ("scissors","Tell us your services","Hair, color, barbering, nails or spa: each has its own work zone."),
         ("ruler","Share your space","Send room dimensions or a sketch, with doors, plumbing and outlets."),
         ("chair","We plan the layout","We place chairs, stations, shampoo and storage to fit the floor."),
         ("phone","Get your best price","Call us and we quote the equipment on your plan.")]))
-    s += '<section class="wrap" style="padding-bottom:110px">' + sechead("HOW IT WORKS", "Four simple steps") + '<div class="steps">%s</div></section>' % steps
+    s += '<section class="wrap" style="padding-bottom:110px"><div class="tlbox"><div class="sh"><span class="chipt">HOW IT WORKS</span><h2 data-split>Four simple steps</h2></div><div class="tl"><div class="tlt"><i class="tlp"></i><b class="tld"></b></div>%s</div></div></section>' % steps
     s += band("Request your salon layout", "Our team will help you plan the space and quote the equipment.", "salon.jpg")
     write("design.html", s + foot())
 

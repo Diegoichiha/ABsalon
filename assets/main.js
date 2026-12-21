@@ -81,3 +81,6 @@ $$('[data-bc]').forEach(function(b){b.onclick=function(){$$('[data-bc]').forEach
 draw();
 var it=new URLSearchParams(location.search).get('items'),ta=$('textarea[name=msg]');if(it&&ta)ta.value='I would like a quote for: '+it+'.\n';
 })();
+/* linea de tiempo: progreso ligado al scroll */
+(function(){var tl=document.querySelector('.tl');if(!tl)return;var st=[].slice.call(tl.querySelectorAll('.tstep'));function u(){var r=tl.getBoundingClientRect(),h=innerHeight,p=(h*.72-r.top)/(r.height*.92);p=Math.max(0,Math.min(1,p));tl.style.setProperty('--p',p);st.forEach(function(s,k){s.classList.toggle('on',p>=k/(st.length-1)-.02&&r.top<h*.85)})}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
