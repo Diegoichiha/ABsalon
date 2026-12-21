@@ -60,6 +60,10 @@ $$('.rx').forEach(function(e){io.observe(e)});
 var t3=$('.t3d .trust');
 function d3(){if(!t3)return;if(innerWidth<700){t3.style.transform='';t3.style.opacity='';return}var r=t3.parentNode.getBoundingClientRect(),p=1-(r.top-innerHeight*.05)/(innerHeight*.95);p=Math.max(0,Math.min(1,p));var e=1-Math.pow(1-p,3),k=1-e;t3.style.transform='rotateX('+(k*38)+'deg) rotateY('+(k*-32)+'deg) scale('+(.42+.58*e)+')';t3.style.borderRadius=(k*60)+'px';t3.style.opacity=.35+.65*e}
 addEventListener('scroll',d3,{passive:true});d3();
+
+/* filtro del blog */
+var bg2=$('#bgrid');if(bg2){var bc='all',bq='',cards=$$('.bc',bg2);function bf(){var n=0;cards.forEach(function(c){var ok=(bc==='all'||c.dataset.cat===bc)&&(!bq||c.dataset.t.indexOf(bq)>-1);c.style.display=ok?'':'none';if(ok){n++;c.classList.remove('pin');void c.offsetWidth;c.classList.add('pin')}});$('#bn').textContent=n;$('#be').hidden=n>0;var ft=$('#bfeat');if(ft)ft.style.display=(bc==='all'&&!bq)?'':'none'}
+$$('[data-bc]').forEach(function(b){b.onclick=function(){$$('[data-bc]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');bc=b.dataset.bc;bf()}});$('#bq').addEventListener('input',function(e){bq=e.target.value.toLowerCase().trim();bf()})}
 draw();
 var it=new URLSearchParams(location.search).get('items'),ta=$('textarea[name=msg]');if(it&&ta)ta.value='I would like a quote for: '+it+'.\n';
 })();
