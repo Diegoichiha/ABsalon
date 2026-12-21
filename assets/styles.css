@@ -464,3 +464,5 @@ html{overflow-x:clip}
 .cbox2{padding:40px}
 @media(max-width:1100px){.cgrid2{grid-template-columns:1fr 440px;gap:36px}}
 @media(max-width:900px){.cgrid2{grid-template-columns:1fr}}
+
+.tstep{transition-delay:0s!important;transform:translateY(20px)}.tstep.on{transform:none}.tlp{transition:none}
