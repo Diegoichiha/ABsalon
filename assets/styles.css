@@ -457,3 +457,10 @@ html{overflow-x:clip}
 @media(max-width:900px){.tlbox{padding:64px 22px 70px;border-radius:20px}.tl{grid-template-columns:1fr;gap:34px;padding-left:20px}.tlt{left:65px;right:auto;top:0;bottom:0;width:2px;height:auto}.tlp{width:100%;height:calc(var(--p,0)*100%)}.tld{left:50%;top:calc(var(--p,0)*100%);margin:-7px 0 0 -7px}.tstep{flex-direction:row;text-align:left;align-items:flex-start;gap:20px}.nd{margin:0;flex:none;width:70px;height:70px}.nd .ic{width:70px;height:70px;font-size:24px}.tc{padding:22px}}
 
 @media(max-width:900px){.hd .ph{display:none!important}}
+/* contacto: columnas mas juntas y contenedor centrado */
+.cgrid2{max-width:1160px;margin:0 auto;grid-template-columns:1fr 500px;gap:56px;align-items:start}
+.cinfo2{gap:34px;padding:10px 0}
+.ci{gap:20px}
+.cbox2{padding:40px}
+@media(max-width:1100px){.cgrid2{grid-template-columns:1fr 440px;gap:36px}}
+@media(max-width:900px){.cgrid2{grid-template-columns:1fr}}
