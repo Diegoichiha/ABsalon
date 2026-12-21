@@ -407,3 +407,16 @@ html{overflow-x:clip}
 .cbox2 input,.cbox2 select{border-radius:14px}.cbox2 textarea{border-radius:14px}
 .dr footer .btn{width:100%}
 @media(max-width:900px){.hd{height:60px}}
+/* ===== v8: misma animacion de relleno de los botones en el menu ===== */
+.ph,.ib,.nav a{position:relative;overflow:hidden;z-index:0;isolation:isolate}
+.ph::before,.ib::before,.nav a::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1;border-radius:inherit}
+.ph:hover::before,.ib:hover::before,.nav a:hover::before{transform:none}
+.ph:hover,.ib:hover,.nav a:hover{background-color:inherit;color:var(--ink)}
+.nav a:hover{background:transparent;color:var(--ink)}
+.nav a.on::before{display:none}
+.ph:hover{background:rgba(21,21,21,.55)}
+.ph>svg{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s}
+.ph:hover>svg{background:var(--ink);stroke:var(--gold);transform:rotate(-12deg) scale(1.05)}
+.ib:hover{background:rgba(255,255,255,.14)}
+.ib svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.ib:hover svg{transform:scale(1.12)}
+.ib i{z-index:2}

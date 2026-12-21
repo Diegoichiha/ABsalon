@@ -79,7 +79,7 @@ def head(title, desc, cur, always=False):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h == cur else "", n) for h, n in NAVS)
     mob = "".join('<a href="%s">%s</a>' % (h, n) for h, n in NAVS)
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    '<title>%s</title><meta name="description" content="%s"><link rel="stylesheet" href="assets/styles.css?v=7"></head><body>'
+    '<title>%s</title><meta name="description" content="%s"><link rel="stylesheet" href="assets/styles.css?v=8"></head><body>'
     '<header class="hd%s"><a class="logo" href="index.html"><b>AB</b><span>AB SALON EQUIPMENT<small>SINCE 1982 · CLEARWATER, FL</small></span></a>'
     '<nav class="nav">%s</nav><div class="hr"><a class="ph" href="%s">%s<span>%s</span></a>'
     '<a class="ib" href="shop.html" aria-label="Search">%s</a><button class="ib open-q" aria-label="Quote list">%s<i class="qc" style="display:none">0</i></button>'
