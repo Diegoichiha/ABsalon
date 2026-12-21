@@ -210,7 +210,7 @@ def shop():
     s = head("Shop | AB Salon Equipment", "All salon, nail, barber, spa and reception equipment.", "shop.html", True)
     s += ('<section class="wrap" style="padding-top:130px;padding-bottom:110px"><span class="eyebrow">Shop</span><h2 style="font-size:clamp(46px,7vw,110px);margin-top:12px">All equipment</h2>'
           '<p style="margin-top:14px;color:var(--mut);max-width:56ch">Browse by department. Prices are quoted by phone (MAP — “Make A Phone Call” for best price).</p>'
-          '<div class="toolbar">%s</div><div class="bsgrid">%s</div></section>' % (chips, "".join(card(p) for p in sorted(PROD.values(), key=lambda p: ([c[0] for c in CATS].index(p["main"]), p["k"])))))
+          '<div class="toolbar">%s</div><div class="bsgrid" id="shopgrid">%s</div><nav class="pager" aria-label="Pagination"></nav></section>' % (chips, "".join(card(p) for p in sorted(PROD.values(), key=lambda p: ([c[0] for c in CATS].index(p["main"]), p["k"])))))
     write("shop.html", s + foot())
 
 # ---------------- CATEGORY ----------------
