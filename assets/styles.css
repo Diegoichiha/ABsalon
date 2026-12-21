@@ -386,3 +386,7 @@ html{overflow-x:clip}
 .hd.solid,.hd.always{box-shadow:0 1px 0 rgba(255,255,255,.06)}
 @media(max-width:1180px){.nav a{padding:11px 16px;font-size:13px}.ph{display:none}}
 @media(max-width:900px){.hd{height:60px;display:flex}}
+.ph{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 8px!important;border-radius:99px;background:rgba(21,21,21,.55);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ph>svg{width:34px;height:34px;padding:9px;border-radius:50%;background:var(--gold);stroke:var(--ink);fill:none;stroke-width:1.8;box-sizing:border-box}
+.ph span{display:grid;line-height:1.15;font-size:14px;font-weight:700;letter-spacing:.02em}
+.ph small{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
