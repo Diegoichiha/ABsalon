@@ -101,9 +101,9 @@ def foot():
 
 def card(p, big=False):
     n = html.escape(p["name"])
-    return ('<a class="pc" href="p-%s.html" data-c="%s"><div class="im"><div class="ph3"><img src="%s" alt="%s" loading="lazy"></div><span class="tag">Call for price</span></div>'
+    return ('<a class="pc" href="p-%s.html" data-nm="%s" data-c="%s"><div class="im"><div class="ph3"><img src="%s" alt="%s" loading="lazy"></div><span class="tag">Call for price</span></div>'
     '<div class="tx"><h3>%s</h3><div class="pr">%s<span>Call for best price</span></div><button class="q" data-n="%s" aria-label="Add to quote">%s<em>+ Quote</em></button></div></a>'
-    % (p["slug"], " ".join(p["cats"]), p["img"], n, n, ICO["phone"], n, ICO["quote"]))
+    % (p["slug"], n.lower(), " ".join(p["cats"]), p["img"], n, n, ICO["phone"], n, ICO["quote"]))
 
 def write(name, s):
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(s)
@@ -146,29 +146,42 @@ def blog_card(p):
             % (p["cat"], html.escape((p["title"]+" "+p["lead"]+" "+p["cat"]).lower()), p["slug"], p["img"], p["cat"], html.escape(p["title"])))
 def blog():
     s = head("Blog | AB Salon Equipment", "Guides and tips for salon, spa, nail and barber owners.", "blog.html", True)
-    s += ('<section class="wrap" style="padding-top:130px"><span class="eyebrow">Blog</span><h2 style="font-size:clamp(46px,7vw,110px);margin-top:12px">Guides &amp; tips</h2>'
-          '<p style="margin-top:14px;color:var(--mut);max-width:56ch">Practical advice for salon, spa, nail and barber owners.</p></section>')
+    s += hero("hero2.jpg", "Blog", "Articles", "Explore guides and stories for salon, spa, nail and barber owners.", "78vh")
     f = POSTS[0]
     cats = []
     for p in POSTS:
         if p["cat"] not in [c for c, _ in cats]: cats.append((p["cat"], sum(1 for q in POSTS if q["cat"] == p["cat"])))
     chips = '<button class="chip on" data-bc="all">All<em>%d</em></button>' % len(POSTS) + "".join('<button class="chip" data-bc="%s">%s<em>%d</em></button>' % (c, c, n) for c, n in cats)
-    s += ('<section class="wrap" style="margin-top:44px"><div class="bfilter"><label class="bsearch">%s<input id="bq" type="search" placeholder="Search articles" aria-label="Search articles"></label>'
+    s += ('<section class="wrap" style="margin-top:56px"><div class="bfilter"><label class="bsearch">%s<input id="bq" type="search" placeholder="Search articles" aria-label="Search articles"></label>'
           '<div class="bchips">%s</div><div class="bcount"><b id="bn">%d</b> articles</div></div></section>' % (ICO["search"], chips, len(POSTS)))
     s += ('<section class="wrap" id="bfeat" style="margin-top:28px"><a class="feat" href="blog-%s.html"><img src="assets/img/%s" alt=""><div class="ov2"></div><div class="in"><span class="pill2">%s</span><h2>%s</h2><p>%s</p><span class="lk" style="color:#fff">Read article %s</span></div></a></section>'
           % (f["slug"], f["img"], f["cat"], f["title"], f["lead"], ICO["arrow"]))
     s += '<section class="wrap sec"><div class="blog" id="bgrid">%s</div><div class="bempty" id="be" hidden><span class="ic big">%s</span><h3>No articles found</h3><p>Try another category or search term.</p></div></section>' % ("".join(blog_card(p) for p in POSTS), ICO["search"])
     write("blog.html", s + foot())
+EXTRA = {
+ "care-tips-hydraulic-styling-chairs": {"pts":["Check screws and bolts on armrests, treadles, footrests and base plates.","Bleed air from the pump if the chair top feels spongy: pump up, then lower, at least five times.","Clean with the manufacturer’s recommended products; harsh chemicals dull metal and damage upholstery.","Use fitted clear plastic back covers and drape the cape carefully."],"quote":"These chairs are tools in operation day after day — a few minutes of care keeps them running for years.","pair":"moody.jpg"},
+ "hydraulic-vs-electric-styling-chairs": {"pts":["Hydraulic: foot-pedal pump, simple and proven.","Electric: raise and lower with a control, friendlier for back and feet.","Add anti-fatigue mats for comfort during long days.","Many name-brand chairs ship free to commercial addresses."],"quote":"Both chairs do the same job — the difference is how a full day feels behind the chair.","pair":"salon.jpg"},
+ "planning-your-salon-layout": {"pts":["Measure the room and mark doors, plumbing and electrical.","Let the shampoo area decide where everything else goes.","Give each service its own work zone with storage within reach.","Ask us about layouts, custom cabinetry and custom styling stations."],"quote":"The right equipment in the wrong place costs time every single day.","pair":"hero1.jpg"},
+ "finding-the-right-replacement-part": {"pts":["Parts for chairs, shampoo bowls, hair dryers, cabinetry, barber poles and pedicure spas.","Photograph the part or the chair’s hydraulics.","Send the picture through our contact page.","We will try to get you the part you need."],"quote":"Salon equipment lasts for years — and so should your chair.","pair":"gold.jpg"},
+ "setting-up-a-nail-station": {"pts":["Choose fixed pedicure spas or portable pedicure stations.","Add technician stools and carts for color and service trays.","Pick manicure tables that suit your technicians’ reach.","Display nail polish within sight with display racks."],"quote":"A comfortable nail station keeps clients relaxed and technicians productive.","pair":"nailblue.jpg"},
+ "make-a-phone-call-map-pricing": {"pts":["MAP means minimum advertised price.","We quote your best price directly by phone.","Tell us your services, your space and the look you want.","We help you choose the right chair, station or system."],"quote":"Instead of a number online, you get the real figure for your order.","pair":"hero3.jpg"},
+}
 def post(i, p):
-    s = head(p["title"] + " | AB Salon Equipment", p["lead"], "blog.html", True)
-    body = "".join("<h2>%s</h2><p>%s</p>" % (h, t) for h, t in p["body"])
+    ex = EXTRA[p["slug"]]
+    s = head(p["title"] + " | AB Salon Equipment", p["lead"], "blog.html")
+    s += ('<section class="phero"><img src="assets/img/%s" alt=""><div class="pg"></div><div class="pin2"><div class="pt"><div class="pm"><span class="pill3">%s</span><span class="dt">DECEMBER 21, 2026</span></div><h1 data-split>%s</h1></div>'
+          '<div class="au"><span class="av">AB</span><div><small>AUTHOR:</small><b>AB Salon Equipment Team</b></div></div></div></section>' % (p["img"], p["cat"], p["title"]))
+    body = p["body"]
+    parts = '<p class="lead2">%s</p>' % p["lead"]
+    for k, (h, t) in enumerate(body):
+        parts += "<h3>%s</h3><p>%s</p>" % (h, t)
+        if k == 1 or (len(body) <= 2 and k == len(body) - 1):
+            parts += '<h3>Key takeaways</h3><ul>%s</ul>' % "".join("<li>%s</li>" % x for x in ex["pts"])
+            parts += '<div class="pair"><img src="assets/img/%s" alt=""><img src="assets/img/%s" alt=""></div>' % (p["img"], ex["pair"])
+            parts += '<p class="qt scrub">%s</p>' % ex["quote"]
     others = [q for q in POSTS if q is not p][:3]
-    s += ('<article class="wrap post"><div class="eyebrow"><a href="blog.html">Blog</a> / %s</div><h1>%s</h1><div class="by"><span>AB Salon Equipment</span><span>%s</span><span>%s read</span></div></article>'
-          '<div class="wrap"><div class="pimg"><img src="assets/img/%s" alt=""></div></div>'
-          '<article class="wrap post"><p class="lead">%s</p><div class="prose2">%s</div>'
-          '<div class="pcta"><h3>Need help choosing?</h3><p>Call us for your best price — MAP means “Make A Phone Call”.</p><a class="btn dk" href="%s">Call %s</a> <a class="btn ol" href="%s">%s</a></div></article>'
-          '<section class="wrap sec" style="padding-top:20px"><h2 class="center">Keep reading</h2><div class="blog">%s</div></section>'
-          % (p["cat"], p["title"], p["date"], p["read"], p["img"], p["lead"], body, TEL1, PHONE1, p["cta"][0], p["cta"][1], "".join(blog_card(q) for q in others)))
+    s += '<article class="pbody">%s<div class="pcta"><h3>Need help choosing?</h3><p>Call us for your best price — MAP means “Make A Phone Call”.</p><a class="btn dk" href="%s">%s Call %s</a> <a class="btn ol" href="%s">%s %s</a></div></article>' % (parts, TEL1, ICO["phone"], PHONE1, p["cta"][0], p["cta"][1], ICO["arrow"])
+    s += '<section class="rel"><div class="wrap"><h2 class="center" data-split>Related Articles</h2><div class="blog" style="margin-top:56px">%s</div></div></section>' % "".join(blog_card(q) for q in others)
     write("blog-%s.html" % p["slug"], s + foot())
 
 # ---------------- HOME ----------------
@@ -217,11 +230,16 @@ def home():
 
 # ---------------- SHOP ----------------
 def shop():
-    chips = '<button class="chip on" data-f="all">All</button>' + "".join('<button class="chip" data-f="%s">%s</button>' % (c[0], c[1]) for c in CATS)
-    s = head("Shop | AB Salon Equipment", "All salon, nail, barber, spa and reception equipment.", "shop.html", True)
-    s += ('<section class="wrap" style="padding-top:130px;padding-bottom:110px"><span class="eyebrow">Shop</span><h2 style="font-size:clamp(46px,7vw,110px);margin-top:12px">All equipment</h2>'
-          '<p style="margin-top:14px;color:var(--mut);max-width:56ch">Browse by department. Prices are quoted by phone (MAP — “Make A Phone Call” for best price).</p>'
-          '<div class="toolbar">%s</div><div class="bsgrid" id="shopgrid">%s</div><nav class="pager" aria-label="Pagination"></nav></section>' % (chips, "".join(card(p) for p in sorted(PROD.values(), key=lambda p: ([c[0] for c in CATS].index(p["main"]), p["k"])))))
+    s = head("Shop | AB Salon Equipment", "All salon, nail, barber, spa and reception equipment.", "shop.html")
+    s += hero("hero3.jpg", "Shop", "Shop", "Professional furniture and equipment for salons, spas, nail and barber shops.", "82vh")
+    boxes = "".join('<label class="ck"><input type="checkbox" value="%s"><span class="bx">%s</span>%s<em>%d</em></label>' % (c[0], ICO["check"], c[1], len(c[5])) for c in CATS)
+    prods = sorted(PROD.values(), key=lambda p: ([c[0] for c in CATS].index(p["main"]), p["k"]))
+    s += ('<section class="wrap shop"><aside class="side"><div class="sg"><h4>Search</h4><label class="bsearch2">%s<input id="sq" type="search" placeholder="Search products"></label></div>'
+          '<div class="sg"><h4>Departments</h4>%s</div>'
+          '<div class="sg sh2"><span class="ic big">%s</span><h4 style="margin:14px 0 6px;color:#fff">Need a hand?</h4><p>Call for models, finishes and your best price.</p><a class="btn" href="%s">Call %s</a></div></aside>'
+          '<div class="sm"><div class="sbar"><span><b id="sc">%d</b> products</span><select id="ss"><option value="d">Default</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div>'
+          '<div class="bsgrid" id="shopgrid">%s</div><nav class="pager" aria-label="Pagination"></nav><div class="bempty" id="se" hidden><span class="ic big">%s</span><h3>No products found</h3><p>Try another department or search term.</p></div></div></section>'
+          % (ICO["search"], boxes, ICO["phone"], TEL1, PHONE1, len(prods), "".join(card(p) for p in prods), ICO["search"]))
     write("shop.html", s + foot())
 
 # ---------------- COMPONENTES ----------------
@@ -239,7 +257,7 @@ def sechead(eyebrow, title, text=""):
 def category(c):
     slug_, name, _, banner, txt, ids = c
     s = head(name + " | AB Salon Equipment", txt, "shop.html")
-    s += ('<section class="ph-hero"><img src="assets/img/%s" alt=""><div class="in"><div class="crumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / %s</div><h1>%s</h1><p>%s</p></div></section>' % (banner, name, name, txt))
+    s += hero(banner, '<a href="shop.html">Shop</a> / %s' % name, name, txt, "72vh")
     items = [PROD[i] for i in ids]
     rem = (-len(items)) % 3
     filler = ('<div class="pc ctac" style="grid-column:span %d"><span class="ic big">%s</span><h3>Can’t find what you need?</h3><p>Our team knows the full catalog. Call for models, finishes and your best price.</p><a class="btn" href="%s">Call %s</a></div>' % (rem, ICO["phone"], TEL1, PHONE1)) if rem else ""
@@ -255,41 +273,57 @@ def product(p):
     main = CD[p["main"]]
     desc = HYD if p["id"] == 6 else ("Browse our selection of %s. Ask about current models, finishes and ready-to-ship options — we will quote your best price by phone or email." % p["name"].lower())
     rel = [PROD[i] for i in main[5] if i != p["id"]][:3]
+    n = html.escape(p["name"])
     s = head(p["name"] + " | AB Salon Equipment", desc[:150], "shop.html", True)
-    s += ('<section class="wrap det"><div class="gal"><img src="%s" alt="%s"></div><div><div class="eyebrow"><a href="index.html">Home</a> / <a href="cat-%s.html">%s</a></div>'
-          '<h1 style="margin-top:14px">%s</h1><div class="pr">Call for best price</div><p>%s</p>'
-          '<div class="list"><div><span>Pricing</span>MAP — call for best price</div><div><span>Shipping</span>Free on many name brands (commercial addresses)</div><div><span>Customization</span>Colors &amp; designs available</div><div><span>Phone</span>%s</div></div>'
-          '<div class="act"><a class="btn dk" href="%s">Call %s</a><button class="q" data-n="%s" style="padding:16px 22px">+ Quote</button></div></div></section>'
-          % (p["img"], html.escape(p["name"]), main[0], main[1], html.escape(p["name"]), desc, PHONE1, TEL1, PHONE1, html.escape(p["name"])))
+    feats = "".join('<div class="pf"><span class="ic">%s</span><div><b>%s</b><small>%s</small></div></div>' % (ICO[i], t, d) for i, t, d in [("truck","Free shipping","Many name brands, commercial addresses"),("tag","Custom options","Colors & designs available"),("ruler","Layout help","Floor planning at an inexpensive rate"),("wrench","Parts support","We help you find the right part")])
+    acc = "".join('<details%s><summary>%s<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></summary><p>%s</p></details>' % (" open" if k == 0 else "", h, t) for k, (h, t) in enumerate([
+        ("Description", desc), ("Shipping & delivery", "Many of our name-brand chairs ship free to commercial addresses, and a selection is ready to ship quickly. Call to confirm availability for your order."), ("Pricing (MAP)", "MAP means minimum advertised price. We quote your best price directly — call %s." % PHONE1)]))
+    s += ('<section class="wrap pd"><div class="pgal par2"><img src="%s" alt="%s"></div><div class="pinfo"><div class="eyebrow"><a href="index.html">Home</a> / <a href="cat-%s.html">%s</a></div>'
+          '<h1 data-split>%s</h1><div class="prow"><span class="prc">Call for best price</span><span class="pill4">MAP</span><span class="stk">%s In-house experts</span></div>'
+          '<p class="pdesc">%s</p>'
+          '<div class="buy"><div class="qty"><button type="button" data-qm>−</button><span>1</span><button type="button" data-qp>+</button></div><button class="btn dk q" data-n="%s" style="flex:1;justify-content:center">Add to quote</button></div>'
+          '<a class="btn ol cl" href="%s">%s Call %s</a><div class="pfeat">%s</div></div></section>'
+          % (p["img"], n, main[0], main[1], n, ICO["check"], desc[:170] + ("…" if len(desc) > 170 else ""), n, TEL1, ICO["phone"], PHONE1, feats))
+    s += '<section class="wrap" style="padding-bottom:90px"><div class="accs">%s</div></section>' % acc
     if p["id"] == 6:
-        s += ('<section class="wrap sec"><div class="prose"><h2>Care tips for hydraulic chairs</h2><p>Check that screws and bolts have the correct tension — armrests, foot treadles, footrests and base plates. A loose screw stresses the metal and can lead to product failure.</p>'
+        s += ('<section class="wrap" style="padding-bottom:100px"><div class="prose"><h2>Care tips for hydraulic chairs</h2><p>Check that screws and bolts have the correct tension — armrests, foot treadles, footrests and base plates. A loose screw stresses the metal and can lead to product failure.</p>'
               '<p>If the chair top feels spongy, air has entered the system. Seat someone in the chair, pump it to its highest point and keep pumping, then release the treadle to the lowest point. Repeat at least five times.</p>'
               '<p>Clean regularly with the manufacturer’s recommended products: harsh chemicals dull metal and damage upholstery, and vinyl cracks if it is not cleaned.</p></div></section>')
-    s += '<section class="wrap" style="padding-bottom:90px">' + fgrid([("truck","Free shipping on many brands","Many name-brand chairs ship free to commercial addresses."),("tag","Custom colors & designs","Choose from ready-to-ship models or customize yours."),("phone","Best price by phone","MAP means Make A Phone Call — we quote you directly.")]) + '</section>'
-    s += '<section class="wrap sec" style="padding-top:0"><h2>You may also need</h2><div class="bsgrid">%s</div></section>' % "".join(card(r) for r in rel)
+    s += '<section class="rel"><div class="wrap"><h2 class="center" data-split>You may also need</h2><div class="bsgrid" style="margin-top:56px;background:#fff">%s</div></div></section>' % "".join(card(r) for r in rel)
     write("p-%s.html" % p["slug"], s + foot())
 
 # ---------------- ABOUT / DESIGN / CONTACT ----------------
-def hero(img, crumb, title, text, h="58vh"):
-    return '<section class="ph-hero" style="height:%s"><img src="assets/img/%s" alt=""><div class="in"><div class="crumb"><a href="index.html">Home</a> / %s</div><h1>%s</h1><p>%s</p></div></section>' % (h, img, crumb, title, text)
+def hero(img, crumb, title, text, h="78vh"):
+    return ('<section class="ph-hero" style="height:%s"><img src="assets/img/%s" alt=""><div class="pg"></div><div class="in"><div class="crumb"><a href="index.html">Home</a> / %s</div><h1>%s</h1><p>%s</p></div>'
+            '<a class="scd" href="#main" aria-label="Scroll">%s</a></section><span id="main"></span>' % (h, img, crumb, title, text, ICO["dn"]))
 
 def about():
     s = head("About | AB Salon Equipment", "Serving salon, spa and barbershop owners since 1982.", "about.html")
-    s += hero("hero2.jpg", "About", "Our story", "One source, one choice, one company, since 1982.")
-    stats = "".join('<div class="st rv"><span class="ic big">%s</span><b>%s</b><p>%s</p></div>' % (ICO[i], n, t) for i, n, t in [("calendar","1982","Founded"),("chair","44+","Years serving owners"),("truck","USA","Nationwide shipping"),("pin","FL","Clearwater, Florida")])
-    s += ('<section class="wrap sec"><div class="split"><div class="simg par"><img src="assets/img/barber.jpg" alt=""></div><div class="stx">'
-          + sechead("WHO WE ARE", "Equipment and advice for salon, spa, nail and barber owners.") +
-          '<p>AB Salon Equipment has served salon, spa and barbershop owners since 1982 from Clearwater, Florida. We manufacture and distribute salon furniture nationally, from styling chairs and stations to shampoo systems, nail and spa equipment.</p>'
-          '<p>Because prices follow each manufacturer’s minimum advertised price (MAP), we quote your best price directly: call, and we will help you choose the right piece for your services and your interior design.</p>'
-          '<a class="btn dk" href="contact.html">Talk to us %s</a></div></div></section>' % ICO["arrow"])
-    s += '<section class="wrap" style="padding-bottom:110px"><div class="stats4">%s</div></section>' % stats
-    s += ('<section class="wrap" style="padding-bottom:110px">' + sechead("WHAT WE DO", "Everything your salon needs, from one team") +
-          fgrid([("chair","Salon & barber seating","Hydraulic and electric styling chairs, barber chairs, dryer chairs and stools."),
-                 ("bowl","Shampoo systems","Backwash and sidewash units, shampoo chairs, bowls and cabinets."),
-                 ("ruler","Layout & floor planning","Salon layouts and space planning at an inexpensive rate."),
-                 ("cabinet","Custom cabinetry","Custom cabinetry and styling stations built for your space."),
-                 ("truck","Ready to ship","A selection of ready-to-ship chairs, and free shipping on many name brands."),
-                 ("wrench","Parts & support","Send us a picture and we will try to get you the part you need.")]) + '</section>')
+    mq = "".join("<span>About us</span><i></i>" for _ in range(6))
+    s += ('<section class="ahero"><div class="amq"><div>%s</div></div><div class="arch par3"><img src="assets/img/hero1.jpg" alt=""></div>'
+          '<div class="ac l">ELEVATING SALONS, SPAS<br>AND BARBERSHOPS DAILY</div><div class="ac r">• EST. 1982</div></section>' % (mq + mq))
+    s += ('<section class="wrap sec"><div class="atxt rv"><p>Our story began in 1982 in Clearwater, Florida, with one idea: salon, spa and barbershop owners deserve one source, one choice, one company. We manufacture and distribute salon furniture nationally — from styling chairs and stations to shampoo systems, nail and spa equipment.</p>'
+          '<p>Because prices follow each manufacturer’s minimum advertised price (MAP), we quote your best price directly. Call, and we will help you choose the right piece for your services and your interior design.</p></div>'
+          '<div class="awide"><div class="par"><img src="assets/img/salon.jpg" alt=""></div><div class="adark rx"><h3>Our philosophy</h3><p>Every salon is different. We help you match equipment to your services, your space and your look — and we stay by your side with parts and support after the sale.</p><p>From ready-to-ship chairs to custom cabinetry and styling stations, our job is to make your work day easier.</p></div></div></section>')
+    s += ('<section class="wrap sec center"><span class="spark">%s</span>' % '<svg viewBox="0 0 48 48"><path d="M24 2c1 12 10 21 22 22-12 1-21 10-22 22-1-12-10-21-22-22C14 23 23 14 24 2z"/></svg>'
+          + '<h2 class="rv" data-split style="max-width:14ch;margin:26px auto 22px">Where service inspires every piece we sell</h2><p class="rv" style="max-width:62ch;margin:0 auto;color:var(--ink2)">Every AB Salon Equipment order begins with a conversation. We listen to how you work, then guide you to equipment built for daily use, with options to customize colors and designs and a selection ready to ship.</p></section>')
+    s += '<section class="fullimg par"><img src="assets/img/gold.jpg" alt=""></section>'
+    why = "".join('<div class="wy rv"><span class="ic">%s</span><div><h3>%s</h3><p>%s</p></div></div>' % (ICO[i], t, d) for i, t, d in [
+        ("chair","Built for daily use","Professional chairs and stations chosen for salons, spas and barbershops."),
+        ("tag","Custom colors & designs","Make your chair your own from an assortment of finishes."),
+        ("ruler","Layout & floor planning","We help you plan the room at an inexpensive rate."),
+        ("truck","Ready to ship, nationwide","A selection ships quickly, and many name brands ship free to commercial addresses.")])
+    s += ('<section class="wrap sec"><div class="whyg"><div><h2 data-split>Why AB Salon Equipment</h2><div class="wys">%s</div></div><div class="wimg par"><img src="assets/img/hero2.jpg" alt=""></div></div></section>' % why)
+    s += ('<section class="wrap" style="padding-bottom:100px"><p class="qt scrub" style="margin:0 auto 50px!important;max-width:22ch;font-size:clamp(30px,4vw,56px)!important">Great service adapts, inspires, elevates and enhances every salon.</p>'
+          '<div class="cols2"><p>We believe the right chair, the right station and the right plan make a salon feel complete. Each piece we offer is chosen to balance comfort, durability and function, so it works as hard as you do.</p>'
+          '<p>Our team stands behind everything we sell: ask us about models, finishes, replacement parts and layouts, and we will quote your best price by phone.</p></div></section>')
+    s += ('<section class="wrap sec" style="padding-top:20px"><div class="sh"><span class="chipt">BUILT FOR YOUR SHOP</span><h2 data-split>Designed for impact</h2><p>A closer look at what makes AB Salon Equipment different.</p></div>'
+          '<div class="bento"><div class="bt b1 rv"><img src="assets/img/hero1.jpg" alt=""><div class="bov2"></div><div class="bcp"><b>Ergonomic seating</b><span>Comfort engineered for long days</span></div></div>'
+          '<div class="bt b2 rv"><span class="bign" data-to="44">0</span><sup>+</sup><p>Years serving owners</p></div>'
+          '<div class="bt b3 rv"><span class="ic big">%s</span><b>Since 1982</b><span>One source, one choice, one company.</span></div>'
+          '<div class="bt b4 rv"><img src="assets/img/barber.jpg" alt=""><div class="bov2"></div><div class="bcp"><b>Salon layouts &amp; floor planning</b><span>Plan the room, then choose the equipment</span></div></div></div></section>' % ICO["calendar"])
+    deps = "".join('<a class="cc" href="cat-%s.html"><div class="im"><img src="assets/img/src/%s" alt="%s" loading="lazy"></div><div class="tt"><h3>%s</h3><p>%d product lines</p></div></a>' % (c[0], c[2], c[1], c[1], len(c[5])) for c in CATS)
+    s += '<section class="sec" style="padding-top:0"><h2 class="center" data-split>Meet our departments</h2><div class="carwrap"><div class="car">%s</div><div class="carnav"><button aria-label="Prev">%s</button><button aria-label="Next">%s</button></div></div></section>' % (deps, ICO["l"], ICO["r"])
     s += band("Let’s plan your next salon", "Tell us about your space and services. We will help you choose the right equipment and quote your best price.", "hero3.jpg")
     write("about.html", s + foot())
 
@@ -311,20 +345,22 @@ def design():
 
 def contact():
     s = head("Contact | AB Salon Equipment", "Call or write to AB Salon Equipment for your best price.", "contact.html")
-    s += hero("recep.jpg", "Contact", "Make a phone call", "MAP means “Make A Phone Call” for best price.", "46vh")
-    info = [("phone","Call us", '<a href="%s">%s</a><br><a href="%s">%s</a>' % (TEL1, PHONE1, TEL2, PHONE2)), ("pin","Visit us", "14220 66th Street North,<br>Suite E, Clearwater, FL"), ("clock","Hours", "Monday – Friday<br>9am – 5pm")]
-    cards = "".join('<div class="fc rv"><span class="ic big">%s</span><h3>%s</h3><p style="font-size:17px;color:var(--ink)">%s</p></div>' % (ICO[i], t, d) for i, t, d in info)
-    s += '<section class="wrap sec" style="padding-bottom:40px"><div class="fgrid" style="--c:3">%s</div></section>' % cards
-    s += ('<section class="wrap" style="padding-bottom:110px"><div class="cgrid"><form class="cform cbox" onsubmit="event.preventDefault();this.innerHTML=\'<h2>Thank you — we will contact you shortly.</h2>\'"><h3>Request a quote</h3>'
-          '<div class="r2"><input placeholder="Name" required><input placeholder="Phone"></div><input type="email" placeholder="Email" required>'
-          '<select><option>Salon</option><option>Nail</option><option>Barber</option><option>Spa / Esthetician</option><option>Parts</option><option>Layout &amp; design</option></select>'
-          '<textarea name="msg" placeholder="How can we help?"></textarea><button class="btn dk" style="justify-content:center">Send request %s</button></form>'
-          '<div class="cbox dark"><img src="assets/img/gold.jpg" alt=""><div class="cov"></div><div class="cin"><span class="ic big">%s</span><h3>Prefer to talk?</h3><p>Our team can quote your best price over the phone and help you choose the right equipment.</p><a class="btn" href="%s">Call %s</a></div></div></div></section>' % (ICO["arrow"], ICO["phone"], TEL1, PHONE1))
+    s += '<section class="chero"><h1>Get in touch</h1><p>We’re here to help with your equipment needs, layouts, parts or quotes. Call and we will quote your best price.</p></section>'
+    info = "".join('<div class="ci rv"><span class="ic big">%s</span><div><h3>%s</h3><p>%s</p></div></div>' % (ICO[i], t, d) for i, t, d in [
+        ("phone","Customer support",'Reach our team for product questions, parts and quotes.<br><a href="%s">%s</a> · <a href="%s">%s</a>' % (TEL1, PHONE1, TEL2, PHONE2)),
+        ("pin","Visit us","14220 66th Street North, Suite E<br>Clearwater, Florida"),
+        ("clock","Hours","Monday – Friday<br>9am – 5pm"),
+        ("ruler","Layout & design","Ask about salon layouts, floor planning, custom cabinetry and custom styling stations.")])
+    s += ('<section class="wrap" style="padding:20px var(--pad) 100px"><div class="cgrid2"><div class="cinfo2">%s</div>'
+          '<form class="cform cbox2" onsubmit="event.preventDefault();this.innerHTML=\'<h2>Thank you — we will contact you shortly.</h2>\'"><h3>Send us a message</h3><p class="sub">We value your questions and feedback.</p>'
+          '<label>Name<input placeholder="Your name" required></label><label>Email<input type="email" placeholder="you@example.com" required></label><label>Phone<input placeholder="Phone number"></label>'
+          '<label>Subject<select><option>Salon</option><option>Nail</option><option>Barber</option><option>Spa / Esthetician</option><option>Parts</option><option>Layout &amp; design</option></select></label>'
+          '<label>Message<textarea name="msg" placeholder="How can we help?"></textarea></label><button class="btn dk" style="justify-content:center">Send message %s</button></form></div></section>' % (info, ICO["arrow"]))
     qa = [("What does MAP mean?","Minimum advertised price. We quote your best price directly, so please call us."),
           ("Do you ship nationwide?","Yes. Many of our name-brand chairs ship free to commercial addresses."),
           ("Can you help me find a replacement part?","Yes. Send us a picture of your chair’s hydraulics and we will try to get you the part you need."),
           ("Do you offer layout planning?","Yes, salon layouts and floor space planning at an inexpensive rate, plus custom cabinetry and styling stations.")]
-    s += '<section class="wrap" style="padding-bottom:110px">' + sechead("FAQ", "Quick answers") + '<div class="faq">%s</div></section>' % "".join('<details class="rv"><summary>%s<span class="ic">%s</span></summary><p>%s</p></details>' % (q, '<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>', a) for q, a in qa)
+    s += '<section class="wrap" style="padding-bottom:110px">' + sechead("FAQ", "Quick answers") + '<div class="faq">%s</div></section>' % "".join('<details class="rv"><summary>%s<span class="ic">%s</span></summary><p>%s</p></details>' % (q, '<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>', a2) for q, a2 in qa)
     write("contact.html", s + foot())
 
 home(); shop(); about(); design(); contact(); blog()
