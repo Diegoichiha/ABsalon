@@ -420,3 +420,16 @@ html{overflow-x:clip}
 .ib:hover{background:rgba(255,255,255,.14)}
 .ib svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.ib:hover svg{transform:scale(1.12)}
 .ib i{z-index:2}
+/* ===== v9: relleno dorado en TODOS los botones ===== */
+.chip,.pb,.close-q,.arr button,.carnav button,.pc .q,.scd,.f button,.qty button,.mnav a,.cform button{position:relative;overflow:hidden;z-index:0;isolation:isolate}
+.chip::before,.pb::before,.close-q::before,.arr button::before,.carnav button::before,.pc .q::before,.scd::before,.f button::before,.qty button::before,.cform button::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1;border-radius:inherit}
+.chip:hover::before,.pb:hover:not(:disabled)::before,.close-q:hover::before,.arr button:hover::before,.carnav button:hover::before,.pc .q:hover::before,.scd:hover::before,.f button:hover::before,.qty button:hover::before,.cform button:hover::before{transform:none}
+.chip:hover,.pb:hover:not(:disabled),.close-q:hover,.arr button:hover,.carnav button:hover,.pc .q:hover,.scd:hover,.qty button:hover{background:transparent;color:var(--ink);border-color:var(--gold)}
+.chip.on:hover,.pb.on:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.chip.on::before,.pb.on::before{display:none}
+.pc .q.ok::before{display:none}
+.f button:hover{color:var(--ink)}
+.close-q{border:1px solid var(--line);border-radius:99px;height:44px;padding:0 20px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.scd{transform:translateX(-50%)}
+.lk{position:relative;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 100% no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .35s}.lk:hover{background-size:100% 100%;color:var(--ink)}
+.mnav a{transition:color .3s,transform .3s}.mnav a:hover{color:var(--gold);transform:translateX(8px)}
+.bc .more,.cc .arw{transition:.35s}
