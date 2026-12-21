@@ -390,3 +390,20 @@ html{overflow-x:clip}
 .ph>svg{width:34px;height:34px;padding:9px;border-radius:50%;background:var(--gold);stroke:var(--ink);fill:none;stroke-width:1.8;box-sizing:border-box}
 .ph span{display:grid;line-height:1.15;font-size:14px;font-weight:700;letter-spacing:.02em}
 .ph small{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+/* ===== v7: botones todos redondeados e iguales, menu mas pequeno ===== */
+.hd{height:72px}
+.nav{padding:5px;font-size:13px;letter-spacing:.05em}
+.nav a{padding:9px 20px}
+.ph{padding:5px 18px 5px 5px!important;gap:10px;height:44px;box-sizing:border-box}
+.ph>svg{width:34px;height:34px;padding:9px}
+.ph span{display:block;font-size:13px;letter-spacing:.03em;line-height:1}
+.ib{width:44px;height:44px}
+.btn,.buy .btn.q,.f button,.cform .btn,.cbox2 .btn{height:50px;padding:0 28px!important;border-radius:99px!important;font-size:12px;letter-spacing:.12em;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box}
+.btn.ol,.btn.dk,.btn{border-width:1px}
+.q:not(.btn):not(.pc .q){border-radius:99px;height:50px;padding:0 24px}
+.f{border:1px solid #444;border-radius:99px;padding:5px;max-width:440px}.f input{border:0;padding:0 18px;height:40px}.f button{height:40px;padding:0 24px!important}
+.qty{border-radius:99px;height:50px}.qty button{width:48px}
+.sbar select,.bsearch2,.bsearch{border-radius:99px}
+.cbox2 input,.cbox2 select{border-radius:14px}.cbox2 textarea{border-radius:14px}
+.dr footer .btn{width:100%}
+@media(max-width:900px){.hd{height:60px}}

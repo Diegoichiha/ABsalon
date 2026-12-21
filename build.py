@@ -79,9 +79,9 @@ def head(title, desc, cur, always=False):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h == cur else "", n) for h, n in NAVS)
     mob = "".join('<a href="%s">%s</a>' % (h, n) for h, n in NAVS)
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    '<title>%s</title><meta name="description" content="%s"><link rel="stylesheet" href="assets/styles.css?v=6"></head><body>'
+    '<title>%s</title><meta name="description" content="%s"><link rel="stylesheet" href="assets/styles.css?v=7"></head><body>'
     '<header class="hd%s"><a class="logo" href="index.html"><b>AB</b><span>AB SALON EQUIPMENT<small>SINCE 1982 · CLEARWATER, FL</small></span></a>'
-    '<nav class="nav">%s</nav><div class="hr"><a class="ph" href="%s">%s<span><small>Call us</small>%s</span></a>'
+    '<nav class="nav">%s</nav><div class="hr"><a class="ph" href="%s">%s<span>%s</span></a>'
     '<a class="ib" href="shop.html" aria-label="Search">%s</a><button class="ib open-q" aria-label="Quote list">%s<i class="qc" style="display:none">0</i></button>'
     '<button class="ib burger" aria-label="Menu">%s</button></div></header><nav class="mnav">%s</nav>'
     % (html.escape(title), html.escape(desc), " always" if always else "", nav, TEL1, ICO["phone"], PHONE1, ICO["search"], ICO["bag"], ICO["menu"], mob))
@@ -97,7 +97,7 @@ def foot():
     '<div class="lg">AB Salon Equipment</div><div class="cp"><span>© 2026 AB Salon Equipment. All rights reserved.</span><span>Redesign concept · prices on request (MAP)</span></div></footer>'
     '<div class="ov"></div><aside class="dr"><header><h3>Your quote list</h3><button class="close-q">Close ✕</button></header><ul></ul>'
     '<footer><a class="btn dk mail" href="contact.html">Send my quote request</a><a class="btn ol" href="%s">Call %s</a></footer></aside>'
-    '<script src="assets/main.js?v=6"></script></body></html>' % (ADDR, HOURS, "&nbsp;", TEL1, PHONE1, TEL2, PHONE2, cats, TEL1, PHONE1))
+    '<script src="assets/main.js?v=7"></script></body></html>' % (ADDR, HOURS, "&nbsp;", TEL1, PHONE1, TEL2, PHONE2, cats, TEL1, PHONE1))
 
 def card(p, big=False):
     n = html.escape(p["name"])
