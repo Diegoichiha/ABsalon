@@ -72,7 +72,7 @@ $$('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=
 
 $$('.rx').forEach(function(e){io.observe(e)});
 var t3=$('.t3d .trust');
-function d3(){if(!t3)return;if(innerWidth<700){t3.style.transform='';t3.style.opacity='';return}var r=t3.parentNode.getBoundingClientRect(),p=1-(r.top-innerHeight*.05)/(innerHeight*.95);p=Math.max(0,Math.min(1,p));var e=1-Math.pow(1-p,3),k=1-e;t3.style.transform='rotateX('+(k*38)+'deg) rotateY('+(k*-32)+'deg) scale('+(.42+.58*e)+')';t3.style.borderRadius=(k*60)+'px';t3.style.opacity=.35+.65*e}
+function d3(){if(!t3)return;if(innerWidth<700){t3.style.transform='';t3.style.opacity='';return}var r=t3.parentNode.getBoundingClientRect(),p=1-(r.top-innerHeight*.05)/(innerHeight*.95);p=Math.max(0,Math.min(1,p));var e=1-Math.pow(1-p,3),k=1-e;t3.style.transform='rotateX('+(k*38)+'deg) rotateY('+(k*-32)+'deg) scale('+(.42+.58*e)+')';t3.style.borderRadius=(24+k*36)+'px';t3.style.opacity=.35+.65*e}
 addEventListener('scroll',d3,{passive:true});d3();
 
 /* filtro del blog */

@@ -466,3 +466,22 @@ html{overflow-x:clip}
 @media(max-width:900px){.cgrid2{grid-template-columns:1fr}}
 
 .tstep{transition-delay:0s!important;transform:translateY(20px)}.tstep.on{transform:none}.tlp{transition:none}
+/* ===== v14: radio estandar en TODOS los contenedores ===== */
+:root{--r:24px;--r2:16px}
+/* contenedores y tarjetas grandes */
+.band,.frame,.trust,.tlbox,.bfilter,.feat,.cc,.bc,.fc,.st,.cbox,.cbox2,.pcta,.pimg,.simg,.bt,.adark,.wimg,.pgal,.sh2,.tc,.bsgrid,.awide .par,.accs details[open],.stp,.ci,.cin,.rev div{border-radius:var(--r)}
+.band,.frame,.trust,.tlbox,.bsgrid,.cc,.bc,.feat,.pimg,.simg,.bt,.wimg,.pgal,.awide .par,.cin{overflow:hidden}
+.frame,.trust{margin-left:var(--pad);margin-right:var(--pad)}
+.t3d{padding-left:0;padding-right:0}
+.frame{width:auto}
+.trust{width:auto}
+/* piezas internas */
+.pc .im,.cc .im,.pair img,.pgal img,.gt img,.ph3,.pgal{border-radius:var(--r2)}
+.pgal{border-radius:var(--r)}
+.pc .im{border-radius:var(--r2)}
+.cform input,.cform textarea,.cform select,.cbox2 input,.cbox2 select,.cbox2 textarea{border-radius:var(--r2)}
+.qty{border-radius:99px}.bx{border-radius:6px}.logo b{border-radius:8px}
+.tlbox{padding-left:clamp(24px,4vw,72px);padding-right:clamp(24px,4vw,72px)}
+.bsgrid{border-right:1px solid var(--line);border-bottom:0}
+.bsgrid .pc:nth-child(3n){border-right:0}.bsgrid .pc:last-child{border-bottom:0}
+@media(max-width:900px){.tlbox{border-radius:var(--r)}.band,.frame,.trust{border-radius:var(--r)}}
